@@ -1,0 +1,40 @@
+```mermaid
+flowchart LR
+    A[Source Systems]
+    A1[Core Platforms
+CRM / Ticketing / Digital]
+    A2[Partner & Campaign APIs]
+    A3[Ad‑hoc Lists
+CSV Uploads]
+
+    A -->|Automated API Pipelines| B[Ingestion Layer]
+    A1 --> B
+    A2 --> B
+    A3 -->|Cortex CSV Import| B
+
+    B --> C[Snowflake Data Warehouse]
+
+    C -->|Schema Evolution| D[Core Data Model]
+    C -->|Custom Tables| E[Bespoke Datasets
+(e.g. Community Programme)]
+
+    D --> F[Cortex FDP]
+    E --> F
+
+    F --> G[Segmentation & Activation]
+    G --> H[Cortex UI]
+
+    %% Styling
+    style A fill:#f5f5f5,stroke:#ccc
+    style B fill:#e8f0fe,stroke:#5b8def
+    style C fill:#e6f4ea,stroke:#34a853
+    style F fill:#fff4e5,stroke:#fbbc04
+    style G fill:#fce8e6,stroke:#ea4335
+```
+
+**How this supports flexibility**
+
+* **Schema evolution in Snowflake** allows new attributes or sources to be added without impacting the core model.
+* **Custom data fields** are stored in bespoke tables and mapped directly into Cortex FDP for immediate use.
+* **Multiple ingestion paths** support both automated APIs and non‑technical CSV uploads, keeping the platform adaptable as new initiatives launch.
+
